@@ -109,10 +109,10 @@ const t = {
       },
       {
         title: "The Philip Touch",
-        category: "Insulti eleganti",
+        category: "Frasi taglienti",
         tag: "Gioco",
         description:
-          "Web app bilingue che genera insulti raffinati e taglienti, oppure trasforma uno sfogo rabbioso in una frase elegante e presentabile. Per dire quello che pensi con stile.",
+          "Web app bilingue per dire quello che pensi con stile: insulti raffinati, sfoghi trasformati in frasi presentabili, scuse aziendali iper-formali e mail passivo-aggressive per 13 situazioni, dai clienti che non pagano alle riunioni inutili.",
         link: "https://the-philip-touch.vercel.app",
         logo: null,
       },
@@ -129,7 +129,7 @@ const t = {
       "Inviti online",
       "Sostegno alla maternità",
       "Pagina con musica",
-      "Insulti eleganti",
+      "Frasi taglienti",
     ],
   },
   en: {
@@ -237,10 +237,10 @@ const t = {
       },
       {
         title: "The Philip Touch",
-        category: "Elegant insults",
+        category: "Sharp wit",
         tag: "Game",
         description:
-          "Bilingual web app that generates refined, cutting insults, or turns an angry rant into an elegant, presentable sentence. Say what you think, with style.",
+          "Bilingual web app to say what you think, with style: refined insults, rants turned into presentable sentences, ultra-formal corporate excuses and passive-aggressive emails for 13 situations, from clients who don't pay to pointless meetings.",
         link: "https://the-philip-touch.vercel.app",
         logo: null,
       },
@@ -257,7 +257,7 @@ const t = {
       "Online invitations",
       "Maternity support",
       "Page with music",
-      "Elegant insults",
+      "Sharp wit",
     ],
   },
 } as const;
