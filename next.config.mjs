@@ -41,7 +41,12 @@ const nextConfig = {
   // Il browser vede solo massimodassano.it: la richiesta viene girata lato server, quindi la CSP resta
   // quella di 'self' e il codice 3D non entra in questo sito. Nessun link dalla homepage, non è in sitemap.
   async rewrites() {
-    return [{ source: '/viaggio/:path*', destination: `${VIAGGIO_ORIGIN}/viaggio/:path*` }]
+    // due regole: con `:path*` il percorso vuoto diventa `/viaggio/` (con la barra) e l'altro progetto la
+    // toglie con un redirect, che il browser rincorre all'infinito
+    return [
+      { source: '/viaggio', destination: `${VIAGGIO_ORIGIN}/viaggio` },
+      { source: '/viaggio/:path+', destination: `${VIAGGIO_ORIGIN}/viaggio/:path+` },
+    ]
   },
 }
 
