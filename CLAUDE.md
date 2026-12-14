@@ -41,6 +41,14 @@ dominio e nessuno se ne accorge.
 | `/lab/compleanno` | Pagina una tantum |
 | `/privacy`, `/cookie-policy`, `/grazie` | Pagine di servizio |
 | `/api/contact` | Handler del form di contatto |
+| `/viaggio` | CV a scorrimento in 3D, **altro progetto Vercel** (`cv-viaggio-interstellare`, repo `MaxDax84/cv-viaggio-interstellare`), girato qui con un rewrite in `next.config.mjs`. Nessun link dalla homepage, noindex, fuori dalla sitemap |
+
+**`/viaggio` non è codice di questo repo.** Il rewrite punta a `VIAGGIO_ORIGIN` in `next.config.mjs`; l'altro
+progetto è configurato con `basePath: '/viaggio'`, quindi tutti i suoi indirizzi (pagina e file in
+`/viaggio/_next/...`) passano da qui. Se cambia il dominio di quel progetto va aggiornato `VIAGGIO_ORIGIN`,
+se cambia il suo `basePath` va cambiato il `source` del rewrite. Non va aggiunto alla sitemap né linkato dalla
+homepage: la separazione è voluta. Gli header di sicurezza (CSP, X-Robots-Tag) di questo sito possono non
+arrivare sulla risposta girata; la pagina si protegge da sola con il suo `<meta name="robots" content="noindex">`.
 
 **Attenzione a non confondere `/` e `/cv`.** I componenti `hero-section`, `about-section`,
 `experience-section`, `education-section`, `skills-section`, `interests-section` appartengono **solo a

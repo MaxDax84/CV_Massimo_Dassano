@@ -11,6 +11,8 @@ const csp = [
   "form-action 'self'",
 ].join('; ')
 
+const VIAGGIO_ORIGIN = 'https://cv-viaggio-interstellare.vercel.app'
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
@@ -28,7 +30,18 @@ const nextConfig = {
           { key: 'Content-Security-Policy', value: csp },
         ],
       },
+      {
+        // pagina separata, fuori dai motori di ricerca (vale anche per i suoi file)
+        source: '/viaggio/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
     ]
+  },
+  // /viaggio è un altro progetto Vercel (cv-viaggio-interstellare, configurato con basePath '/viaggio').
+  // Il browser vede solo massimodassano.it: la richiesta viene girata lato server, quindi la CSP resta
+  // quella di 'self' e il codice 3D non entra in questo sito. Nessun link dalla homepage, non è in sitemap.
+  async rewrites() {
+    return [{ source: '/viaggio/:path*', destination: `${VIAGGIO_ORIGIN}/viaggio/:path*` }]
   },
 }
 
