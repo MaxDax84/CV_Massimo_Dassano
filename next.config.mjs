@@ -32,20 +32,20 @@ const nextConfig = {
       },
       {
         // pagina separata, fuori dai motori di ricerca (vale anche per i suoi file)
-        source: '/viaggio/:path*',
+        source: '/cv-stellare/:path*',
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
       },
     ]
   },
-  // /viaggio è un altro progetto Vercel (cv-viaggio-interstellare, configurato con basePath '/viaggio').
+  // /cv-stellare è un altro progetto Vercel (cv-viaggio-interstellare, configurato con basePath '/cv-stellare').
   // Il browser vede solo massimodassano.it: la richiesta viene girata lato server, quindi la CSP resta
   // quella di 'self' e il codice 3D non entra in questo sito. Nessun link dalla homepage, non è in sitemap.
   async rewrites() {
-    // due regole: con `:path*` il percorso vuoto diventa `/viaggio/` (con la barra) e l'altro progetto la
+    // due regole: con `:path*` il percorso vuoto diventa `/cv-stellare/` (con la barra) e l'altro progetto la
     // toglie con un redirect, che il browser rincorre all'infinito
     return [
-      { source: '/viaggio', destination: `${VIAGGIO_ORIGIN}/viaggio` },
-      { source: '/viaggio/:path+', destination: `${VIAGGIO_ORIGIN}/viaggio/:path+` },
+      { source: '/cv-stellare', destination: `${VIAGGIO_ORIGIN}/cv-stellare` },
+      { source: '/cv-stellare/:path+', destination: `${VIAGGIO_ORIGIN}/cv-stellare/:path+` },
     ]
   },
 }
