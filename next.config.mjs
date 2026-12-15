@@ -37,6 +37,13 @@ const nextConfig = {
       },
     ]
   },
+  // vecchio indirizzo della pagina, già mandato in giro: porta al nuovo
+  async redirects() {
+    return [
+      { source: '/viaggio', destination: '/cv-stellare', permanent: false },
+      { source: '/viaggio/:path+', destination: '/cv-stellare/:path+', permanent: false },
+    ]
+  },
   // /cv-stellare è un altro progetto Vercel (cv-viaggio-interstellare, configurato con basePath '/cv-stellare').
   // Il browser vede solo massimodassano.it: la richiesta viene girata lato server, quindi la CSP resta
   // quella di 'self' e il codice 3D non entra in questo sito. Nessun link dalla homepage, non è in sitemap.

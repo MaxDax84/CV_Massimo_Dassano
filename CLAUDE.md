@@ -46,7 +46,7 @@ dominio e nessuno se ne accorge.
 **`/cv-stellare` non è codice di questo repo.** Il rewrite punta a `VIAGGIO_ORIGIN` in `next.config.mjs`; l'altro
 progetto è configurato con `basePath: '/cv-stellare'`, quindi tutti i suoi indirizzi (pagina e file in
 `/cv-stellare/_next/...`) passano da qui. Se cambia il dominio di quel progetto va aggiornato `VIAGGIO_ORIGIN`,
-se cambia il suo `basePath` va cambiato il `source` del rewrite. Non va aggiunto alla sitemap né linkato dalla
+se cambia il suo `basePath` va cambiato il `source` del rewrite. Il vecchio `/viaggio` rimanda a `/cv-stellare` con un redirect temporaneo (`redirects()` in `next.config.mjs`). Non va aggiunto alla sitemap né linkato dalla
 homepage: la separazione è voluta. Gli header di sicurezza (CSP, X-Robots-Tag) di questo sito possono non
 arrivare sulla risposta girata; la pagina si protegge da sola con il suo `<meta name="robots" content="noindex">`.
 
